@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhil Sethi - Product Designer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Nikhil Sethi is a product designer based in Brooklyn.</h1>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <button class="nav-button active" data-section="work">
+                <span class="nav-circle work-circle">W</span>
+                <span class="nav-text">Work</span>
+            </button>
+            <button class="nav-button" data-section="about">
+                <span class="nav-circle about-circle">A</span>
+                <span class="nav-text">About</span>
+            </button>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Work Section -->
+            <section class="work-section active" id="work-section">
+                <div class="path-container">
+                    <div class="work-path">
+                        <svg width="837" height="1544" viewBox="0 0 837 1544" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="work-path-line" d="M10.5 0V492V645.146C10.5 664.465 24.3068 681.023 43.3106 684.495L793.189 821.505C812.193 824.977 826 841.535 826 860.854V976.5V1294.43C826 1314.71 810.82 1331.79 790.676 1334.16L45.8235 1421.84C25.6803 1424.21 10.5 1441.29 10.5 1461.57V1544" stroke="#FFD200" stroke-width="21"/>
+                        </svg>
+                    </div>
+                    <!-- <div class="work-labels">
+                        <div class="work-label" style="top: 30px; left: 70px;">Pave</div>
+                        <div class="work-label" style="top: 180px; left: 100px;">Apple</div>
+                        <div class="work-label" style="top: 380px; left: 140px;">Fleetsmith</div>
+                    </div> -->
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="about-section" id="about-section">
+                <div class="path-container">
+                    <div class="about-path">
+                        <svg width="837" height="1544" viewBox="0 0 837 1544" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="about-path-line" d="M461 0V492V649.599C461 666.85 449.94 682.158 433.561 687.575L37.9394 818.425C21.5605 823.842 10.5 839.15 10.5 856.401V976.5V1294.43C10.5 1314.71 25.6803 1331.79 45.8235 1334.16L790.676 1421.84C810.82 1424.21 826 1441.29 826 1461.57V1544" stroke="#007EC5" stroke-width="21"/>
+                        </svg>
+                    </div>
+                    <div class="about-content">
+                        <div class="about-text">
+                            I'm a product designer living in Brooklyn, NYC. I come from the suburbs of Georgia via San Francisco.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inactive paths (faint background) -->
+            <div class="inactive-paths">
+                <img src="svg/work.svg" alt="Work path background" class="inactive-work-path">
+                <img src="svg/about.svg" alt="About path background" class="inactive-about-path">
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+/* Font face declarations */
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('./fonts/HelveticaNeueMedium.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('./fonts/HelveticaNeueBold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('./fonts/HelveticaNeueMediumItalic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    position: relative;
+}
+
+/* Header styles */
+.header {
+    text-align: center;
+    padding: 60px 0 40px;
+}
+
+.header h1 {
+    font-size: 48pt;
+    font-weight: 700;
+    color: #000000;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.2;
+}
+
+/* Navigation styles */
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    align-items: center;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.nav-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 48px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.work-circle {
+    background-color: #FFD200;
+    color: #000000;
+}
+
+.about-circle {
+    background-color: #007EC5;
+    border-color: #007EC5;
+    color: #fff;
+}
+
+.nav-button.active .work-circle {
+    background-color: #FFD200;
+    border-color: #FFD700;
+}
+
+.nav-button.active .about-circle {
+    background-color: #007EC5;
+    border-color: #007EC5;
+}
+
+.nav-button:not(.active) .work-circle {
+    background-color: #FFD200;
+    border-color: #FFD200;
+    color: #000;
+    opacity: 0.5;
+}
+
+.nav-button:not(.active) .about-circle {
+    background-color: 007EC5;
+    border-color: #007EC5;
+    color: #fff;
+    opacity: 0.5;
+}
+
+.nav-text {
+    font-size: 48pt;
+    font-weight: 700;
+    color: #000000;
+    transition: all 0.3s ease;
+}
+
+.nav-button.active .nav-text {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.nav-button.active[data-section="work"] .nav-text {
+    text-decoration-color: #FFD700;
+}
+
+.nav-button.active[data-section="about"] .nav-text {
+    text-decoration-color: #007EC5;
+}
+
+/* Content area */
+.content {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Section visibility */
+.work-section,
+.about-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    transform: translateY(20px);
+}
+
+.work-section.active,
+.about-section.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Path containers */
+.path-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 600px;
+    margin: 0 auto;
+}
+
+/* SVG containers */
+.work-path,
+.about-path {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.work-path {
+    left: -119px;
+}
+
+.about-path {
+    right: -60px;
+}
+
+/* SVG styling */
+.work-path svg,
+.about-path svg {
+    width: 100%;
+    height: 100%;
+}
+
+.work-path path,
+.about-path path {
+    fill: none;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+}
+
+.inactive-paths {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.inactive-work-path {
+    position: absolute;
+    top: 0;
+    left: -119px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.3;
+}
+
+.inactive-about-path {
+    position: absolute;
+    top: 0;
+    right: -60px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.3;
+}
+
+/* Work labels */
+.work-labels {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+}
+
+.work-label {
+    position: absolute;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* About content */
+.about-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-text {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #000000;
+    max-width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    top: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .header {
+        padding: 40px 0 30px;
+    }
+    
+    .header h1 {
+        font-size: 36pt;
+    }
+    
+    .navigation {
+        gap: 60px;
+    }
+    
+    .work-path {
+        left: -30px;
+    }
+    
+    .about-path {
+        right: -30px;
+    }
+    
+    .inactive-work-path {
+        left: -30px;
+    }
+    
+    .inactive-about-path {
+        right: -30px;
+    }
+    
+    .inactive-work-path,
+    .inactive-about-path {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    
+    .nav-circle {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+    
+    .nav-button:not(.active) .work-circle {
+        background-color: #FFD200;
+        border-color: #FFD200;
+        color: #000;
+        opacity: 0.5;
+    }
+    
+    .nav-button:not(.active) .about-circle {
+        background-color: #007EC5;
+        border-color: #007EC5;
+        color: #fff;
+        opacity: 0.5;
+    }
+    
+    .nav-text {
+        font-size: 36pt;
+    }
+    
+    .path-container {
+        height: 500px;
+        max-width: 400px;
+    }
+    
+    .work-label {
+        font-size: 14px;
+    }
+    
+    .about-text {
+        font-size: 14px;
+        max-width: 250px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 28pt;
+    }
+    
+    .navigation {
+        gap: 40px;
+        margin-bottom: 10px;
+    }
+    
+    .work-path {
+        left: -20px;
+    }
+    
+    .about-path {
+        right: -20px;
+    }
+    
+    .inactive-work-path {
+        left: -20px;
+    }
+    
+    .inactive-about-path {
+        right: -20px;
+    }
+    
+    .inactive-work-path,
+    .inactive-about-path {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    
+    .nav-circle {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .nav-button:not(.active) .work-circle {
+        background-color: #FFD200;
+        border-color: #FFD200;
+        color: #000;
+        opacity: 0.5;
+    }
+    
+    .nav-button:not(.active) .about-circle {
+        background-color: #007EC5;
+        border-color: #007EC5;
+        color: #fff;
+        opacity: 0.5;
+    }
+    
+    .nav-text {
+        font-size: 28pt;
+    }
+    
+    .path-container {
+        height: 400px;
+        max-width: 350px;
+    }
+    
+    .work-label {
+        font-size: 12px;
+        padding: 2px 6px;
+    }
+    
+    .about-text {
+        font-size: 13px;
+        max-width: 200px;
+        padding: 12px;
+    }
+}
+
+/* Background decorative elements */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    width: 20px;
+    height: 100vh;
+    background-color: #E6F3FF;
+    z-index: -1;
+}
+
+body::before {
+    left: 0;
+}
+
+body::after {
+    right: 0;
+}
+
+@media (max-width: 768px) {
+    body::before,
+    body::after {
+        width: 10px;
+    }
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Focus states for accessibility */
+.nav-button:focus {
+    outline: 2px solid #4169E1;
+    outline-offset: 2px;
+}
+
+.nav-button:focus:not(:focus-visible) {
+    outline: none;
+}
